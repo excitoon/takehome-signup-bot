@@ -1,0 +1,24 @@
+[Unit]
+Description=Iloyou Telegram signup bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/iloyou-signup-bot
+ExecStart=/opt/iloyou-signup-bot/.venv/bin/python -u /opt/iloyou-signup-bot/bot.py
+LoadCredential=bot.env:/etc/iloyou-signup-bot/bot.env
+LoadCredential=sheets.json:/etc/iloyou-signup-bot/sheets.json
+Environment=PYTHONDONTWRITEBYTECODE=1
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+PrivateTmp=yes
+UMask=0077
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=75
+
+[Install]
+WantedBy=multi-user.target

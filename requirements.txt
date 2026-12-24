@@ -1,0 +1,6 @@
+aiogram==3.34.0
+aiohttp==3.14.5
+email-validator==2.4.0
+google-auth[requests]==2.63.7
+python-dotenv==1.2.4
+requests==2.34.2
